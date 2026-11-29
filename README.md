@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/apercu-video.png" alt="NAJM Studio" width="360" />
+  <img src="docs/demo.gif" alt="NAJM Studio in motion: a live KPI card, 30 designs, then the DAX pasted into a report" width="480" />
 </p>
 
 <h1 align="center">NAJM Studio</h1>
@@ -75,6 +75,11 @@ Files you exported to Documents are kept.
 ## Privacy
 
 NAJM Studio runs entirely on your computer and sends no data. Its only connection checks GitHub for a new version.
+
+## Feedback
+
+Ideas, bugs or a visual you rebuild over and over? Open an [issue](https://github.com/7ehsaCodes/najm-studio/issues) or start a [discussion](https://github.com/7ehsaCodes/najm-studio/discussions).
+If NAJM Studio saves you time, a ⭐ on this repository helps other Power BI users find it.
 
 ## License
 
