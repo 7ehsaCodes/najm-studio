@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NAJM Studio",
+  "version": "0.1.0",
+  "identifier": "ma.najm.studio",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5174",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "NAJM Studio",
+      "width": 1020,
+      "height": 670,
+      "minWidth": 520,
+      "minHeight": 480,
+      "center": true,
+      "decorations": false,
+      "visible": false,
+      "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-gpu",
+      "backgroundColor": "#0B0B0C"
+    }],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' data:; style-src 'self'; font-src 'self'",
+      "devCsp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com ws://127.0.0.1:5174; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "publisher": "NAJM",
+    "shortDescription": "Visuels SVG, Deneb et périodes pour Power BI",
+    "copyright": "NAJM"
+  }
+}

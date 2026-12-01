@@ -1,0 +1,6 @@
+[package]
+name = "pbis-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Power BI Studio core: templates, bindings, validation, SVG and DAX generation. No UI dependency."

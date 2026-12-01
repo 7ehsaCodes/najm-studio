@@ -76,6 +76,22 @@ Files you exported to Documents are kept.
 
 NAJM Studio runs entirely on your computer and sends no data. Its only connection checks GitHub for a new version.
 
+## Build from source
+
+The full source is in this repository: a Rust engine (`crates/core`), the Windows app (`src-tauri`, Tauri 2) and the interface (`src/web`, React and TypeScript).
+
+Requirements: Windows 10/11, [Rust](https://rustup.rs) (stable), [Node.js](https://nodejs.org) 22.12 or later, and Microsoft Edge WebView2.
+
+```powershell
+npm ci
+npm test                          # interface tests
+cargo test --workspace            # engine tests
+npm run tauri dev                 # run the app in development
+.scriptsuild-release.ps1      # build the release executable
+```
+
+`scriptserify.ps1` runs every check: formatting, Clippy, tests and the dependency audit.
+
 ## Feedback
 
 Ideas, bugs or a visual you rebuild over and over? Open an [issue](https://github.com/7ehsaCodes/najm-studio/issues) or start a [discussion](https://github.com/7ehsaCodes/najm-studio/discussions).
@@ -83,7 +99,7 @@ If NAJM Studio saves you time, a ⭐ on this repository helps other Power BI use
 
 ## License
 
-Free for personal and non-commercial use. See [LICENSE](LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE): you may read, build, modify and use NAJM Studio for any non-commercial purpose. Commercial use needs written permission.
 
 ---
 
