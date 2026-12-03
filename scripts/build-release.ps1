@@ -1,4 +1,4 @@
-# Builds the release executable and refuses it if it reveals the build machine (user or computer name).
+﻿# Builds the Windows installer and refuses it if it reveals the build machine.
 # Works with Windows PowerShell 5.1 and PowerShell 7.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -32,7 +32,9 @@ try {
     $setup = Join-Path $publish "NAJM-Studio-$version-x64-setup.exe"
     Copy-Item -LiteralPath 'src-tauri\target\release\najm-studio.exe' -Destination $setup
     $outputs = @(Get-Item -LiteralPath $setup)
-    $forbidden = @($env:USERNAME, (Split-Path $HOME -Leaf), $env:COMPUTERNAME) |
+    # The author's public name may appear (credits, DAX signature); a path to this machine may not.
+    $user = Split-Path $HOME -Leaf
+    $forbidden = @("\Users\$user", "/Users/$user", "\\Users\\$user", $HOME, $env:COMPUTERNAME) |
         Where-Object { $_ } | Select-Object -Unique
     foreach ($file in $outputs) {
         $bytes = [IO.File]::ReadAllBytes($file.FullName)

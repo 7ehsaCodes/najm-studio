@@ -78,7 +78,7 @@ fn catalogue_and_all_svg_templates_match_the_core() {
             assert!(invoke(window, "studio_svg_validate", args.clone()).is_ok());
             assert_eq!(
                 invoke(window, "studio_export_dax", args).unwrap(),
-                visual::export_dax(&config, &bindings).unwrap(),
+                crate::engine::signed(visual::export_dax(&config, &bindings).unwrap()),
             );
         }
     });
@@ -305,6 +305,11 @@ fn periods_link_dates_in_the_same_table_and_handle_january() {
         .unwrap();
         assert_eq!(export["names"][0], "Échanges · 23 j. ouvrés");
         assert_eq!(export["measures"].as_array().unwrap().len(), 3);
+        for measure in export["measures"].as_array().unwrap() {
+            let mut lines = measure.as_str().unwrap().lines();
+            assert!(lines.next().unwrap().ends_with(" ="));
+            assert_eq!(lines.next().unwrap(), crate::engine::SIGNATURE);
+        }
         assert!(
             export["measures"][0]
                 .as_str()

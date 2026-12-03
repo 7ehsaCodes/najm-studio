@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { DenebEditor } from "./DenebEditor";
 import { readSettings, Titlebar, writeSettings, type Settings } from "./Titlebar";
 import { UpdateNotice, UpdateTile, useUpdates } from "./Updates";
+import { AboutTile } from "./Credits";
 import { ImageScale } from "./controls";
 import { Gallery, type Filters } from "./Gallery";
 import { newPeriodDraft, Periods } from "./Periods";
@@ -115,7 +116,7 @@ export function App({ engine }: { engine: StudioEngine }) {
 
   return (
     <div className="studio" data-theme={theme} data-zoom={zoom}>
-      <Titlebar theme={theme} settings={settings} onSettings={setSettings} settingsExtra={<UpdateTile state={updates} />}>
+      <Titlebar theme={theme} settings={settings} onSettings={setSettings} settingsExtra={<><UpdateTile state={updates} /><AboutTile version={updates.version} /></>}>
         <nav className="segments app-nav" aria-label="Outils">
           {tools.map(([value, label]) => (
             <button key={value} type="button" aria-current={tool === value ? "page" : undefined}

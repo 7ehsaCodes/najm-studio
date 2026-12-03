@@ -199,6 +199,13 @@ fn studio_setup_open<R: tauri::Runtime>(
     Ok(())
 }
 
+#[tauri::command]
+fn studio_open_link(link: String) -> Result<(), StudioError> {
+    files::open_author_link(&link).map_err(|_| StudioError::Unavailable {
+        message: "Ce lien ne peut pas être ouvert.".into(),
+    })
+}
+
 fn desktop<R: tauri::Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
     builder.invoke_handler(tauri::generate_handler![
         studio_catalogue,
@@ -212,6 +219,7 @@ fn desktop<R: tauri::Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
         studio_periods_preview,
         studio_export_periods,
         studio_open_release,
+        studio_open_link,
         studio_setup_state,
         studio_setup_install,
         studio_setup_uninstall,

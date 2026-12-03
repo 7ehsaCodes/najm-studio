@@ -6,6 +6,7 @@ import darkLogo from "./assets/najm-logo-blanc.png";
 import lightLogo from "./assets/najm-logo-noir.png";
 import { studioError } from "./engine";
 import { isNewer } from "./update";
+import { AUTHOR } from "./Credits";
 
 export interface SetupState {
   mode: "app" | "install" | "uninstall";
@@ -106,6 +107,7 @@ export function Setup({ state }: { state: SetupState }) {
       </main>
 
       <footer className="setup-actions">
+        <span className="setup-credit">Créé par {AUTHOR}</span>
         {step === "choose" && <>
           <button type="button" className="secondary" onClick={close}>Annuler</button>
           {offer.open && <button type="button" className="secondary" onClick={() => void run()}>{offer.action}</button>}

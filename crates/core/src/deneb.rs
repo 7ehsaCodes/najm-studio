@@ -469,7 +469,7 @@ impl Chart {
     "information": {{
       "name": {name},
       "description": {description},
-      "author": "Power BI Studio",
+      "author": "Hicham Abbouz · NAJM Studio (github.com/7ehsaCodes/najm-studio)",
       "uuid": {uuid},
       "generated": {generated}
     }},

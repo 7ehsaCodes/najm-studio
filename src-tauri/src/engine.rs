@@ -484,10 +484,23 @@ pub fn svg_validate(settings: SvgSettings, bindings: Vec<String>) -> Result<(), 
     validate_bindings(config.template, &bindings)
 }
 
+/// The author's mark, kept in every measure a user pastes into Power BI.
+pub const SIGNATURE: &str =
+    "// Made with NAJM Studio by Hicham Abbouz · github.com/7ehsaCodes/najm-studio";
+
+/// Puts the signature on the line after `Name =`, where a DAX comment is valid.
+pub fn signed(measure: String) -> String {
+    match measure.split_once('\n') {
+        Some((head, rest)) => format!("{head}\n{SIGNATURE}\n{rest}"),
+        None => format!("{SIGNATURE}\n{measure}"),
+    }
+}
+
 pub fn export_dax(settings: SvgSettings, bindings: Vec<String>) -> Result<String, StudioError> {
     let config = visual::VisualConfig::try_from(settings)?;
     validate_bindings(config.template, &bindings)?;
     visual::export_dax(&config, &bindings)
+        .map(signed)
         .map_err(|field| invalid(field, "Saisis une référence DAX valide pour ce rôle."))
 }
 
@@ -676,6 +689,10 @@ pub fn export_periods(settings: PeriodSettings) -> Result<PeriodExport, StudioEr
         .map_err(|field| invalid(field, "Vérifie la valeur de ce champ."))?;
     Ok(PeriodExport {
         names: comparison.names(),
-        measures: [measures.current, measures.reference, measures.change],
+        measures: [
+            signed(measures.current),
+            signed(measures.reference),
+            signed(measures.change),
+        ],
     })
 }

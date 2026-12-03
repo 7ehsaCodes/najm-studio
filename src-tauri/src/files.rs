@@ -101,9 +101,39 @@ pub fn open_release(url: &str) -> io::Result<()> {
         .map(drop)
 }
 
+/// The author's public pages, the only other addresses the app may open.
+pub const AUTHOR_LINKS: [(&str, &str); 3] = [
+    ("github", "https://github.com/7ehsaCodes/najm-studio"),
+    ("linkedin", "https://www.linkedin.com/in/hichamabbouz/"),
+    ("instagram", "https://www.instagram.com/7ehsa/"),
+];
+
+/// Opens one of the author's pages by name; any other name is refused.
+pub fn open_author_link(name: &str) -> io::Result<()> {
+    let (_, url) = AUTHOR_LINKS
+        .iter()
+        .find(|(key, _)| *key == name)
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "lien inconnu"))?;
+    std::process::Command::new("explorer.exe")
+        .arg(url)
+        .spawn()
+        .map(drop)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_author_links_can_be_opened() {
+        assert!(open_author_link("https://evil.example").is_err());
+        assert!(open_author_link("").is_err());
+        assert!(
+            AUTHOR_LINKS
+                .iter()
+                .all(|(_, url)| url.starts_with("https://"))
+        );
+    }
 
     #[test]
     fn only_plain_github_release_links_are_opened() {
